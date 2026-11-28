@@ -38,6 +38,7 @@ public class HealthInterfaceService extends LineageSystemService {
     // Health features
     private ChargingControlController mCCC;
     private FastChargeController mFCC;
+    private ChargingCurrentController mCUC;
 
     public HealthInterfaceService(Context context) {
         super(context);
@@ -73,6 +74,11 @@ public class HealthInterfaceService extends LineageSystemService {
         mFCC = new FastChargeController(mContext, mHandler);
         if (mFCC.isSupported()) {
             mFeatures.add(mFCC);
+        }
+
+        mCUC = new ChargingCurrentController(mContext, mHandler);
+        if (mCUC.isSupported()) {
+            mFeatures.add(mCUC);
         }
 
         if (!mFeatures.isEmpty()) {

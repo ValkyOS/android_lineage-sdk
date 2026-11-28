@@ -1410,6 +1410,15 @@ public final class LineageSettings {
                 new InclusiveIntegerRangeValidator(70, 100);
 
         /**
+         * Charging current limit in microamperes (0 = disabled)
+         */
+        public static final String CHARGING_CURRENT_LIMIT = "charging_current_limit";
+
+        /** @hide */
+        public static final Validator CHARGING_CURRENT_LIMIT_VALIDATOR =
+                new InclusiveIntegerRangeValidator(0, 50000000);
+
+        /**
          * Fast charging mode
          */
         public static final String FAST_CHARGE_MODE = "fast_charge_mode";
@@ -2187,6 +2196,7 @@ public final class LineageSettings {
             VALIDATORS.put(CHARGING_CONTROL_START_TIME, CHARGING_CONTROL_START_TIME_VALIDATOR);
             VALIDATORS.put(CHARGING_CONTROL_TARGET_TIME, CHARGING_CONTROL_TARGET_TIME_VALIDATOR);
             VALIDATORS.put(CHARGING_CONTROL_LIMIT, CHARGING_CONTROL_LIMIT_VALIDATOR);
+            VALIDATORS.put(CHARGING_CURRENT_LIMIT, CHARGING_CURRENT_LIMIT_VALIDATOR);
             VALIDATORS.put(FAST_CHARGE_MODE, FAST_CHARGE_MODE_VALIDATOR);
             VALIDATORS.put(BATTERY_LIGHT_ENABLED, BATTERY_LIGHT_ENABLED_VALIDATOR);
             VALIDATORS.put(BATTERY_LIGHT_FULL_CHARGE_DISABLED,
